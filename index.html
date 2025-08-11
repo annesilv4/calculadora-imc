@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./CSS/style.css" />
+
+    <title>Calculadora de IMC</title>
+  </head>
+  <body>
+    <section>
+      <div id="container">
+        <h1>Calculadora de IMC</h1>
+
+        <table id="classificacaoImc">
+          <thead>
+            <tr>
+              <th>IMC</th>
+              <th>Classificação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="abaixoPeso">
+              <td>Menos que 18,5</td>
+              <td>Abaixo do peso</td>
+            </tr>
+            <tr id="pesoNormal">
+              <td>Entre 18,5 e 24,9</td>
+              <td>Peso normal</td>
+            </tr>
+            <tr id="sobrepeso">
+              <td>Entre 25,0 e 29,9</td>
+              <td>Sobrepeso</td>
+            </tr>
+            <tr id="obesidadeGrauI">
+              <td>Entre 30,0 e 34,9</td>
+              <td>Obesidade grau I</td>
+            </tr>
+            <tr id="obesidadeGrauII">
+              <td>Entre 35,0 e 39,9</td>
+              <td>Obesidade grau II</td>
+            </tr>
+            <tr id="obesidadeGrauIII">
+              <td>Maior que 40,0</td>
+              <td>Obesidade grau III</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p id="descricaoImc">
+          O IMC (Índice de Massa Corporal): é uma medida internacional usada para
+          calcular se uma pessoa está no peso ideal em relação à altura. Ele é
+          utilizado para indicar se o peso está adequado, abaixo ou acima do
+          recomendado.
+        </p>
+
+        <label for="altura">Altura: </label>
+        <input type="text" id="altura" placeholder="Digite sua altura"  required/>
+        <strong id="erro-altura" hidden>* preencha este campo!</strong>
+        <label for="peso">Peso: </label>
+        <input type="text" id="peso" placeholder="Digite seu peso" required/>
+        <strong id="erro-peso" hidden>* preencha este campo!</strong>
+        <button id="btn-calculate">Calcular</button>
+
+        <div id="resultado" hidden>
+            <p>Seu IMC é: </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCRIPT -->
+    <script src="./JS/script.js"></script>
+  </body>
+</html>
