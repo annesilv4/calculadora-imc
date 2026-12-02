@@ -68,27 +68,36 @@ function calcularIMC() {
     if (temErro) return;
 
     // Conversão dos valores
-    const inputAltura = parseFloat(alturaValor);
-    const inputPeso = parseFloat(pesoValor);
+    // Aceita vírgula como separador decimal (ex.: 1,70)
+    const inputAltura = parseFloat(alturaValor.replace(",", "."));
+    const inputPeso = parseFloat(pesoValor.replace(",", "."));
 
-    const IMC = inputPeso / (inputAltura * inputAltura);
+    // Valida valores numéricos e positivos
+    if (isNaN(inputAltura) || isNaN(inputPeso) || inputAltura <= 0 || inputPeso <= 0) {
+        resultado.removeAttribute("hidden");
+        resultado.textContent = "Digite valores válidos (ex.: altura 1,70 e peso 70).";
+        return;
+    }
+
+    // Arredonda para 1 casa decimal, assim a classificação bate com o valor exibido
+    const IMC = Math.round((inputPeso / (inputAltura * inputAltura)) * 10) / 10;
 
     if (IMC < 18.5) {
         abaixoPeso.style.backgroundColor = "yellow";
-    } else if (IMC <= 24.9) {
+    } else if (IMC < 25) {
         pesoNormal.style.backgroundColor = "yellow";
-    } else if (IMC <= 29.9) {
+    } else if (IMC < 30) {
         sobrepeso.style.backgroundColor = "yellow";
-    } else if (IMC <= 34.9) {
+    } else if (IMC < 35) {
         obesidadeGrau1.style.backgroundColor = "yellow";
-    } else if (IMC <= 39.9) {
+    } else if (IMC < 40) {
         obesidadeGrau2.style.backgroundColor = "yellow";
     } else {
         obesidadeGrau3.style.backgroundColor = "yellow";
     }
 
     resultado.removeAttribute("hidden");
-    resultado.textContent = `Seu IMC é: ${IMC.toFixed(1)}`;
+    resultado.textContent = `Seu IMC é: ${IMC.toFixed(1).replace(".", ",")}`;
 }
 
 // Evento de clique do botão
