@@ -15,58 +15,69 @@
       <div id="container">
         <h1>Calculadora de IMC</h1>
 
-        <table id="classificacaoImc">
-          <thead>
-            <tr>
-              <th>IMC</th>
-              <th>Classificação</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr id="abaixoPeso">
-              <td>Menos que 18,5</td>
-              <td>Abaixo do peso</td>
-            </tr>
-            <tr id="pesoNormal">
-              <td>Entre 18,5 e 24,9</td>
-              <td>Peso normal</td>
-            </tr>
-            <tr id="sobrepeso">
-              <td>Entre 25,0 e 29,9</td>
-              <td>Sobrepeso</td>
-            </tr>
-            <tr id="obesidadeGrauI">
-              <td>Entre 30,0 e 34,9</td>
-              <td>Obesidade grau I</td>
-            </tr>
-            <tr id="obesidadeGrauII">
-              <td>Entre 35,0 e 39,9</td>
-              <td>Obesidade grau II</td>
-            </tr>
-            <tr id="obesidadeGrauIII">
-              <td>Maior que 40,0</td>
-              <td>Obesidade grau III</td>
-            </tr>
-          </tbody>
-        </table>
+        <div id="info">
+          <table id="classificacaoImc">
+            <thead>
+              <tr>
+                <th>IMC</th>
+                <th>Classificação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="abaixoPeso">
+                <td>Menos que 18,5</td>
+                <td>Abaixo do peso</td>
+              </tr>
+              <tr id="pesoNormal">
+                <td>Entre 18,5 e 24,9</td>
+                <td>Peso normal</td>
+              </tr>
+              <tr id="sobrepeso">
+                <td>Entre 25,0 e 29,9</td>
+                <td>Sobrepeso</td>
+              </tr>
+              <tr id="obesidadeGrauI">
+                <td>Entre 30,0 e 34,9</td>
+                <td>Obesidade grau I</td>
+              </tr>
+              <tr id="obesidadeGrauII">
+                <td>Entre 35,0 e 39,9</td>
+                <td>Obesidade grau II</td>
+              </tr>
+              <tr id="obesidadeGrauIII">
+                <td>40,0 ou mais</td>
+                <td>Obesidade grau III</td>
+              </tr>
+            </tbody>
+          </table>
 
-        <p id="descricaoImc">
-          O IMC (Índice de Massa Corporal): é uma medida internacional usada para
-          calcular se uma pessoa está no peso ideal em relação à altura. Ele é
-          utilizado para indicar se o peso está adequado, abaixo ou acima do
-          recomendado.
-        </p>
+          <p id="descricaoImc">
+            O IMC (Índice de Massa Corporal): é uma medida internacional usada para
+            calcular se uma pessoa está no peso ideal em relação à altura. Ele é
+            utilizado para indicar se o peso está adequado, abaixo ou acima do
+            recomendado.
+          </p>
+        </div>
 
-        <label for="altura">Altura: </label>
-        <input type="text" id="altura" placeholder="Altura em metros (ex.: 1,70)"  required/>
-        <strong id="erro-altura" hidden>* preencha este campo!</strong>
-        <label for="peso">Peso: </label>
-        <input type="text" id="peso" placeholder="Peso em kg (ex.: 70)" required/>
-        <strong id="erro-peso" hidden>* preencha este campo!</strong>
-        <button id="btn-calculate">Calcular</button>
+        <div id="formulario">
+          <div class="campo">
+            <label for="altura">Altura:</label>
+            <input type="text" id="altura" inputmode="decimal" placeholder="Altura em metros (ex.: 1,70)" required />
+            <strong id="erro-altura" hidden>* preencha este campo!</strong>
+          </div>
 
-        <div id="resultado" hidden>
-            <p>Seu IMC é: </p>
+          <div class="campo">
+            <label for="peso">Peso:</label>
+            <input type="text" id="peso" inputmode="decimal" placeholder="Peso em kg (ex.: 70)" required />
+            <strong id="erro-peso" hidden>* preencha este campo!</strong>
+          </div>
+
+          <button id="btn-calculate">Calcular</button>
+
+          <div id="resultado" aria-live="polite" hidden>
+            <p id="resultado-valor"></p>
+            <p id="resultado-classificacao"></p>
+          </div>
         </div>
       </div>
     </section>
